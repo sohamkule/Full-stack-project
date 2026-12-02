@@ -1,0 +1,15 @@
+const express = require("express");
+const userController = require("../controllers/user.controller");
+const identifyUser = require("../middlewares/auth.middleware");
+
+const userRouter = express.Router();
+
+userRouter.post("/follow/:username", identifyUser, userController.followUserController);
+userRouter.delete("/unfollow/:username", identifyUser, userController.unfollowUserController);
+userRouter.get("/follow/requests/", identifyUser, userController.getFollowRequestController);
+userRouter.patch("/follow/requests/:username/accept", identifyUser, userController.acceptFollowRequestController);
+userRouter.patch("/follow/requests/:username/reject", identifyUser, userController.rejectFollowRequestController);
+
+
+
+module.exports = userRouter;
