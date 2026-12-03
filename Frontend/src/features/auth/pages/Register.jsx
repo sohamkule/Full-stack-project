@@ -1,48 +1,24 @@
-import { Link } from 'react-router'
-import axios from "axios"
-import { useState } from 'react';
+import React from 'react'
+import { Link } from 'react-router';
 
 const Register = () => {
 
-    const [username, setUsername] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-
-    async function handleFormSubmit(e) {
+    const handleSubmit = (e) => {
         e.preventDefault();
-
     }
+
 
     return (
         <main>
             <div className="form-container">
                 <h1>Register</h1>
-                <form onSubmit={handleFormSubmit} >
-                    <input
-                        onInput={(e) => { setUsername(e.target.value) }}
-                        type="text"
-                        name='username'
-                        placeholder='Enter your username'
-                    />
-                    <input
-                        onInput={(e) => { setEmail(e.target.value) }}
-                        type="text"
-                        name='email'
-                        placeholder='Enter your email'
-                    />
-                    <input
-                        onInput={(e) => { setPassword(e.target.value) }}
-                        type="password"
-                        name='password'
-                        placeholder='Enter your password'
-                    />
-                    <button
-                        type='submit' >
-                        Register
-                    </button>
+                <form onSubmit={handleSubmit} >
+                    <input type="text" name="username" id="username" placeholder='Enter Your username' />
+                    <input type="email" name="email" id="email" placeholder='Enter Your email' />
+                    <input type="password" name="password" id="password" placeholder='Enter Your password' />
+                    <button className='button primary-button' >Register</button>
                 </form>
-
-                <p>already have an account <Link className='toggleAuthForm' to="/login"> Login</Link></p>
+                <p>Already have an account? <Link to={"/login"} >Login</Link></p>
             </div>
         </main>
     )

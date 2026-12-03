@@ -1,12 +1,12 @@
-import { RouterProvider } from "react-router";
-import { routes } from "./routes";
-import "./style.scss"
-import { AuthProvider } from "./features/auth/auth.context.jsx";
+import { RouterProvider } from "react-router"
+import { router } from "./app.routes"
+import "./features/shared/global.scss"
+import { AuthProvider } from "./features/auth/auth.context";
 
 const App = () => {
   return (
     <AuthProvider>
-      <RouterProvider router={routes} />
+      <RouterProvider router={router} />
     </AuthProvider>
   )
 }
