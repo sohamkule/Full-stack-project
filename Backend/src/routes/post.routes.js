@@ -12,6 +12,7 @@ postRouter.get("/", identifyUser, postController.getPostController);
 postRouter.get("/details/:postId", identifyUser, postController.getPostDetailsController);
 
 postRouter.post("/like/:postId",identifyUser,postController.likePostController);
+postRouter.post("/unlike/:postId",identifyUser,postController.unlikePostController);
 
 postRouter.get("/feed",identifyUser,postController.getFeedController);
 
